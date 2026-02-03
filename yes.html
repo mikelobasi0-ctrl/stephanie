@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our New Chapter ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #fff0f3;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating background hearts */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.4);
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .love-card {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #ffccd5;
+            position: relative;
+            z-index: 10;
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); text-shadow: 0 0 20px rgba(255, 77, 109, 0.4); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4d6d;
+            font-size: 3rem;
+            margin: 0 0 15px 0;
+        }
+
+        .message {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #ff4d6d;
+        }
+
+        .timestamp {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #aab;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .decoration {
+            width: 80px;
+            height: 2px;
+            background: #ffccd5;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="love-card">
+    <div class="heart-icon">❤️</div>
+    <h1>It's Official!</h1>
+    
+    <div class="decoration"></div>
+
+    <div class="message">
+        To my dearest <b>   Stephanie</b>,<br><br>
+        You just made me the luckiest person in the world. 
+        I promise to cherish every laugh, support you through every challenge, 
+        and be the reason you smile every single day. 
+        <br><br>
+        I’m so excited for everything that comes next for us.
+    </div>
+
+    <div class="signature">Forever Yours, ❤️</div>
+
+    <div class="timestamp" id="dateDisplay"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+    // Set the date from localStorage
+    const savedTime = localStorage.getItem("yesTime") || new Date().toLocaleString();
+    document.getElementById("dateDisplay").innerText = "Established: " + savedTime;
+
+    // Confetti burst
+    const duration = 5 * 1000;
+    const animationEnd = Date.now() + duration;
+    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+    function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now();
+
+        if (timeLeft <= 0) {
+            return clearInterval(interval);
+        }
+
+        const particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, { 
+            particleCount, 
+            origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+            colors: ['#ff4d6d', '#ffccd5', '#ffffff']
+        }));
+        confetti(Object.assign({}, defaults, { 
+            particleCount, 
+            origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+            colors: ['#ff4d6d', '#ffccd5', '#ffffff']
+        }));
+    }, 250);
+
+    // Background hearts animation
+    function createBgHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('bg-heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createBgHeart, 400);
+</script>
+
+</body>
+</html>
